@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "VoiceStudio",
+    "description": "接入本机 VoiceStudio：支持 646 种语言的语音合成、音色克隆与音色设计，以及音频转写。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

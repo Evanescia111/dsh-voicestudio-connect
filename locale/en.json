@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "VoiceStudio",
+    "description": "Connects the VoiceStudio desktop app so the agent can synthesize speech in 646 languages, clone and design voices, and transcribe audio.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,7 @@
+# Keep the published package byte-identical on every platform. The detail
+# documents are validated as exactly one line, and CI greps them literally, so a
+# CRLF checkout must not change what ships.
+* text=auto eol=lf
+
+*.png binary
+*.tgz binary

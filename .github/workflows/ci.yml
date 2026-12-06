@@ -1,0 +1,77 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      # No dependencies to install: the package has no runtime deps and its one
+      # peer is supplied by the harness, so `npm test` runs on a bare checkout.
+      - run: npm test
+
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: package.json is valid and declares a bundle
+        run: |
+          node -e "
+            const fs = require('fs');
+            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+            const fail = (msg) => { console.error('FAIL: ' + msg); process.exit(1); };
+            if (!pkg.dsh || !pkg.dsh.bundle || !pkg.dsh.bundle.patch) fail('package.json must declare dsh.bundle.patch');
+            if (pkg.private === true) fail('package must not be private');
+            if (!pkg.files.includes('cordis.patch.yml')) fail('files must ship cordis.patch.yml');
+            if (!pkg.files.includes('lib')) fail('files must ship lib/');
+            if (!pkg.files.includes('docs')) fail('files must ship docs/ (the detail image lives there)');
+            if (!pkg.files.includes('icon.svg')) fail('files must ship icon.svg');
+            for (const f of ['cordis.patch.yml', 'lib/index.js', 'locale/en.json', 'locale/zh.json', 'docs/DETAIL.md', 'docs/DETAIL.zh.md', 'docs/preview.svg', 'icon.svg']) {
+              if (!fs.existsSync(f)) fail('missing file: ' + f);
+            }
+            console.log('manifest OK');
+          "
+      - name: detail documents are a single image line
+        run: |
+          for f in docs/DETAIL.md docs/DETAIL.zh.md; do
+            lines=$(grep -cve '^[[:space:]]*$' "$f")
+            if [ "$lines" != "1" ]; then
+              echo "FAIL: $f must contain exactly one non-empty line, found $lines"
+              exit 1
+            fi
+            grep -q '^!\[..*](preview\.svg)$' "$f" || { echo "FAIL: $f must be a single ![alt](preview.svg) line"; exit 1; }
+          done
+          echo "detail documents OK"
+      - name: locale JSON loads
+        run: |
+          node -e "
+            const fs = require('fs');
+            for (const lang of ['en', 'zh']) {
+              const file = 'locale/' + lang + '.json';
+              const loc = JSON.parse(fs.readFileSync(file, 'utf8'));
+              const meta = loc.meta;
+              if (!meta || typeof meta !== 'object') { console.error('FAIL: ' + file + ' has no meta object'); process.exit(1); }
+              for (const key of ['title', 'description', 'detail']) {
+                if (typeof meta[key] !== 'string' || meta[key].trim() === '') {
+                  console.error('FAIL: ' + file + ' missing meta.' + key); process.exit(1);
+                }
+              }
+              if (!fs.existsSync(meta.detail)) { console.error('FAIL: ' + file + ' meta.detail points at a missing file: ' + meta.detail); process.exit(1); }
+            }
+            console.log('locale OK');
+          "

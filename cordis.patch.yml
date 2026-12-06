@@ -1,0 +1,32 @@
+# dsh-voicestudio — bundle patch layer.
+#
+# Installed through the official CLI:
+#
+#   dsh plugin --profile web add dsh-voicestudio
+#
+# `dsh plugin` adds this package to the profile's `dsh.profile.bundles`, the boot
+# merges this patch, and the row below loads this package's `lib/index.js`. That
+# module resolves the VoiceStudio MCP endpoint for this machine and hands it to
+# the stock `@deepseek-ai/dsh-mcp-client`, so the server's tools appear to the
+# model as `mcp__voicestudio__<tool>`.
+#
+# Why a module instead of declaring the mcp-client row right here: the patch
+# dialect has no environment expansion, VoiceStudio's backend port is movable
+# through OMNIVOICE_PORT, and the MCP mount needs its trailing slash.
+#
+# Overrides: every key below is optional. Anything you set is merged over the
+# defaults, so you can point at another port, rename the tool namespace, or
+# shorten the timeout for a faster backend.
+#
+#   - id: voicestudio-mcp
+#     name: dsh-voicestudio
+#     config:
+#       url: http://127.0.0.1:3901/mcp/   # else $VOICESTUDIO_MCP_URL, then $OMNIVOICE_PORT, then 3900
+#       serverName: voicestudio           # -> mcp__voicestudio__<tool>
+#       toolCallTimeoutMs: 600000
+#
+# To disable without uninstalling: add `- id: voicestudio-mcp` + `disabled: true`
+# to the profile's own cordis.patch.yml.
+- insert:
+    - id: voicestudio-mcp
+      name: dsh-voicestudio
