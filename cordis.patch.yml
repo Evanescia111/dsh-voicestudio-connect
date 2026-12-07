@@ -1,8 +1,8 @@
-# dsh-voicestudio — bundle patch layer.
+# dsh-voicestudio-connect — bundle patch layer.
 #
 # Installed through the official CLI:
 #
-#   dsh plugin --profile web add dsh-voicestudio
+#   dsh plugin --profile web add dsh-voicestudio-connect
 #
 # `dsh plugin` adds this package to the profile's `dsh.profile.bundles`, the boot
 # merges this patch, and the row below loads this package's `lib/index.js`. That
@@ -19,7 +19,7 @@
 # shorten the timeout for a faster backend.
 #
 #   - id: voicestudio-mcp
-#     name: dsh-voicestudio
+#     name: dsh-voicestudio-connect
 #     config:
 #       url: http://127.0.0.1:3901/mcp/   # else $VOICESTUDIO_MCP_URL, then $OMNIVOICE_PORT, then 3900
 #       serverName: voicestudio           # -> mcp__voicestudio__<tool>
@@ -29,4 +29,4 @@
 # to the profile's own cordis.patch.yml.
 - insert:
     - id: voicestudio-mcp
-      name: dsh-voicestudio
+      name: dsh-voicestudio-connect

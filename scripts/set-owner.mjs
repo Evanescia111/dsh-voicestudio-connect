@@ -19,7 +19,7 @@ const targets = [
   'package.json',
   'README.md',
   'README.zh.md',
-  'market/dsh-voicestudio.yml',
+  'market/dsh-voicestudio-connect.yml',
 ]
 
 const owner = process.argv[2]

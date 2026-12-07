@@ -1,4 +1,4 @@
-# dsh-voicestudio
+# dsh-voicestudio-connect
 
 把 [VoiceStudio](https://voicestudio.sh) 桌面应用接进
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH），让 agent
@@ -15,7 +15,7 @@ DSH  ──streamable-http──▶  http://127.0.0.1:3900/mcp/  ──▶  Voic
 ## 安装
 
 ```bash
-dsh plugin --profile web add dsh-voicestudio
+dsh plugin --profile web add dsh-voicestudio-connect
 ```
 
 `web` 换成你的 profile 名（桌面版通常也是 `web`）。装完重启 DSH 或等它热重载。
@@ -23,7 +23,7 @@ dsh plugin --profile web add dsh-voicestudio
 从仓库装（不下 npm 时）：
 
 ```bash
-dsh plugin --profile web add "git+https://github.com/Evanescia111/dsh-voicestudio.git"
+dsh plugin --profile web add "git+https://github.com/Evanescia111/dsh-voicestudio-connect.git"
 ```
 
 ## 前置条件
@@ -51,7 +51,7 @@ dsh plugin --profile web add "git+https://github.com/Evanescia111/dsh-voicestudi
 
 ```yaml
 - id: voicestudio-mcp
-  name: dsh-voicestudio
+  name: dsh-voicestudio-connect
   config:
     url: http://127.0.0.1:3901/mcp/   # 否则 $VOICESTUDIO_MCP_URL → $OMNIVOICE_PORT → 3900
     serverName: voicestudio           # → mcp__voicestudio__<tool>
@@ -181,7 +181,7 @@ Licence not accepted for k2-fsa/OmniVoice, eustlb/higgs-audio-v2-tokenizer.
 ## 卸载
 
 ```bash
-dsh plugin --profile web remove dsh-voicestudio
+dsh plugin --profile web remove dsh-voicestudio-connect
 ```
 
 移除 bundle 就移除了那条 MCP 客户端配置，profile 其他部分不动。你的 VoiceStudio 安装、模型

@@ -25,7 +25,7 @@ if (!source.includes(needle)) {
 }
 
 const patched = source.replace(needle, `from ${JSON.stringify(pathToFileURL(stubPath).href)}`)
-const dir = await mkdtemp(join(tmpdir(), 'dsh-voicestudio-test-'))
+const dir = await mkdtemp(join(tmpdir(), 'dsh-voicestudio-connect-test-'))
 const target = join(dir, 'index.mjs')
 await writeFile(target, patched, 'utf8')
 

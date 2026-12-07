@@ -1,4 +1,4 @@
-# dsh-voicestudio
+# dsh-voicestudio-connect
 
 Connect the [VoiceStudio](https://voicestudio.sh) desktop app to
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH), so the
@@ -16,7 +16,7 @@ DSH  ──streamable-http──▶  http://127.0.0.1:3900/mcp/  ──▶  Voic
 ## Install
 
 ```bash
-dsh plugin --profile web add dsh-voicestudio
+dsh plugin --profile web add dsh-voicestudio-connect
 ```
 
 Replace `web` with your profile name (the desktop app usually uses `web` too).
@@ -25,7 +25,7 @@ Then restart DSH or let it hot-reload.
 From a checkout instead of npm:
 
 ```bash
-dsh plugin --profile web add "git+https://github.com/Evanescia111/dsh-voicestudio.git"
+dsh plugin --profile web add "git+https://github.com/Evanescia111/dsh-voicestudio-connect.git"
 ```
 
 ## Prerequisites
@@ -54,7 +54,7 @@ Every key is optional. Set them in your profile's `cordis.patch.yml`:
 
 ```yaml
 - id: voicestudio-mcp
-  name: dsh-voicestudio
+  name: dsh-voicestudio-connect
   config:
     url: http://127.0.0.1:3901/mcp/   # else $VOICESTUDIO_MCP_URL, then $OMNIVOICE_PORT, then 3900
     serverName: voicestudio           # -> mcp__voicestudio__<tool>
@@ -206,7 +206,7 @@ which can take tens of seconds; later ones are a few seconds.
 ## Uninstalling
 
 ```bash
-dsh plugin --profile web remove dsh-voicestudio
+dsh plugin --profile web remove dsh-voicestudio-connect
 ```
 
 Removing the bundle removes the MCP client row; nothing else in your profile is

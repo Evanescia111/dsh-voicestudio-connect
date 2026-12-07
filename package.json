@@ -1,5 +1,5 @@
 {
-  "name": "dsh-voicestudio",
+  "name": "dsh-voicestudio-connect",
   "version": "1.0.0",
   "description": "Connect the VoiceStudio desktop app to DeepSeek Harness through its built-in MCP server, exposing speech synthesis, voice cloning, voice design and audio transcription as mcp__voicestudio__* tools.",
   "type": "module",
@@ -59,14 +59,14 @@
       "optional": true
     }
   },
-  "author": "dsh-voicestudio contributors",
+  "author": "dsh-voicestudio-connect contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Evanescia111/dsh-voicestudio.git"
+    "url": "git+https://github.com/Evanescia111/dsh-voicestudio-connect.git"
   },
-  "homepage": "https://github.com/Evanescia111/dsh-voicestudio#readme",
+  "homepage": "https://github.com/Evanescia111/dsh-voicestudio-connect#readme",
   "bugs": {
-    "url": "https://github.com/Evanescia111/dsh-voicestudio/issues"
+    "url": "https://github.com/Evanescia111/dsh-voicestudio-connect/issues"
   },
   "license": "MIT",
   "publishConfig": {

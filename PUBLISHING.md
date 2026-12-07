@@ -31,11 +31,11 @@ git config --global user.email "you@example.com"
 `gh auth login`), or create an empty repository in the browser and push:
 
 ```bash
-cd dsh-voicestudio
+cd dsh-voicestudio-connect
 git init -b main
 git add -A
 git commit -m "feat: register the VoiceStudio MCP server with DSH"
-git remote add origin https://github.com/<owner>/dsh-voicestudio.git
+git remote add origin https://github.com/<owner>/dsh-voicestudio-connect.git
 git push -u origin main
 ```
 
@@ -73,11 +73,11 @@ npm login
 npm publish
 ```
 
-The name `dsh-voicestudio` was unclaimed on 2026-12-06 — confirm before relying on
+The name `dsh-voicestudio-connect` was unclaimed on 2026-12-06 — confirm before relying on
 it:
 
 ```bash
-npm view dsh-voicestudio version   # 404 means still available
+npm view dsh-voicestudio-connect version   # 404 means still available
 ```
 
 Two known npm delays, neither a bug in this package:
@@ -97,17 +97,17 @@ literally:
 
 ```bash
 npm pack
-# rename dsh-voicestudio-1.0.0.tgz -> dsh-voicestudio.tgz
+# rename dsh-voicestudio-connect-1.0.0.tgz -> dsh-voicestudio-connect.tgz
 # upload it to a Release tagged v1.0.0
 ```
 
-Then uncomment the `tarball` line in `market/dsh-voicestudio.yml`.
+Then uncomment the `tarball` line in `market/dsh-voicestudio-connect.yml`.
 
 ## 7. Submit to the community index
 
 Fork `awesome-dsh-plugin/awesome-dsh-plugin`, copy
-[market/dsh-voicestudio.yml](market/dsh-voicestudio.yml) to
-`data/plugins/<owner>__dsh-voicestudio.yml`, and open a pull request.
+[market/dsh-voicestudio-connect.yml](market/dsh-voicestudio-connect.yml) to
+`data/plugins/<owner>__dsh-voicestudio-connect.yml`, and open a pull request.
 
 The index's automated checks require:
 
