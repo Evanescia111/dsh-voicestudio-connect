@@ -203,6 +203,34 @@ If you would rather not accept them, switch to **KittenTTS**: MIT, CPU-only,
 ~80 MB ONNX, English, no gate. First synthesis downloads and warms the model,
 which can take tens of seconds; later ones are a few seconds.
 
+### 6. `generate_speech` returns a 300 KB base64 blob by default
+
+Out of the box the backend answers in `resources` mode, which puts the whole WAV
+inline as base64. A 5.4-second clip measured here came back as **295 KB of JSON**.
+For a coding agent that is not a nuisance, it is a context budget: two or three
+sentences of narration can evict the work you were doing.
+
+This is a backend setting, not something the plugin can rewrite per call. Set it
+on the VoiceStudio process before it starts:
+
+```text
+OMNIVOICE_MCP_OUTPUT_MODE=files
+```
+
+`files` returns a local path plus a serving URL instead of the bytes, which is
+what an agent should be using. The two other values are `both` (path *and*
+bytes) and the default `resources` (bytes only).
+
+Because this is host-environment configuration, the plugin deliberately does not
+inject it: your backend may be a shared service, and silently changing where a
+user's audio lands would be worse than the token cost. Add it to however you
+launch VoiceStudio — a wrapper script, a scheduled task, or the shell that starts
+the app.
+
+The same variable also gates the container format: `format: "ogg"` / `"opus"`
+require `files` or `both` mode and a working `ffmpeg`, and fail in `resources`
+mode.
+
 ## Uninstalling
 
 ```bash

@@ -178,6 +178,28 @@ Licence not accepted for k2-fsa/OmniVoice, eustlb/higgs-audio-v2-tokenizer.
 不想接受就切 **KittenTTS**：MIT、纯 CPU、约 80 MB ONNX、英文、无门禁。首次合成要下载并预热，
 可能几十秒，之后每句几秒。
 
+### 6. `generate_speech` 默认返回 300 KB 的 base64
+
+后端默认走 `resources` 模式，把整个 WAV 内联成 base64。本机实测一段 **5.4 秒**的语音
+返回体是 **295 KB 的 JSON**。对写代码的 agent 来说这不是「有点烦」，而是直接吃上下文：
+两三句旁白就能把正在做的工作挤出窗口。
+
+这是后端设置，插件无法逐次改写。请在 VoiceStudio 进程启动前设置：
+
+```text
+OMNIVOICE_MCP_OUTPUT_MODE=files
+```
+
+`files` 返回本地路径 + 播放 URL，而不是字节本身，这才是 agent 该用的形态。另两个值是
+`both`（路径和字节都要）和默认的 `resources`（只有字节）。
+
+因为属于宿主环境配置，插件**刻意不注入**这个变量：你的后端可能还是共用的服务，偷偷改掉
+用户音频的落地位置，比省这点 token 更糟。加在启动 VoiceStudio 的地方即可 —— 包装脚本、
+计划任务，或启动它的那个 shell。
+
+同一个变量还管容器格式：`format: "ogg"` / `"opus"` 需要 `files` 或 `both` 模式并装了
+`ffmpeg`，在 `resources` 模式下会直接失败。
+
 ## 卸载
 
 ```bash
