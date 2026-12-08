@@ -133,7 +133,10 @@ Verified on this machine (VoiceStudio 0.5.8, Windows, RTX 4060):
 
 - The bundle activates and `mcp__voicestudio__*` tools appear.
 - `check_health` returns `{"status":"ok","device":"cuda (...)","engine":"omnivoice"}`.
-- `generate_speech` produced a 5.4 s, 24 kHz mono WAV through the `files` output mode.
+- `generate_speech` returned a 5.38 s WAV; the decoded RIFF header is mono, 24 kHz,
+  16-bit (258466 bytes). This backend was in the default `resources` output mode, so
+  the payload arrived inline as base64 — see gotcha 6 in the README. The audio
+  content itself was not listened to.
 - The endpoint resolution, the trailing-slash rule and the applied config are
   covered by 10 tests.
 - `package.json` parses; the packed file list is the intended 15 files.
