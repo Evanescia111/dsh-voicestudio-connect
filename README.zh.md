@@ -36,7 +36,7 @@ dsh plugin --profile web add "git+https://github.com/Evanescia111/dsh-voicestudi
 
 | 工具 | 作用 |
 | --- | --- |
-| `generate_speech` | 文本转语音。646 种语言，可调 `speed` 与扩散 `steps`，支持 `[pause 800ms]` 这类行内标签 |
+| `generate_speech` | 文本转语音。646 种语言，可调 `speed`（0.5–2.0）与扩散 `steps`，还能给 `instruct` 风格提示（`whisper`、`excited` 等） |
 | `clone_voice` | 用 5–30 秒参考音频克隆音色 |
 | `describe_voice` / `design_voice` | 按文字描述造音色（`gender`、`age`、`pitch`、口音、方言） |
 | `transcribe` | 语音转文字 |

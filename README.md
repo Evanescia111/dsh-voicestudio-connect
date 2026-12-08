@@ -39,7 +39,7 @@ dsh plugin --profile web add "git+https://github.com/Evanescia111/dsh-voicestudi
 
 | Tool | What it does |
 | --- | --- |
-| `generate_speech` | Text to speech. 646 languages, `speed`, diffusion `steps`, and inline tags like `[pause 800ms]` |
+| `generate_speech` | Text to speech. 646 languages, `speed` (0.5–2.0), diffusion `steps`, and an `instruct` style hint (`whisper`, `excited`, …) |
 | `clone_voice` | Clone a voice from a 5–30 s reference clip |
 | `describe_voice` / `design_voice` | Build a voice from a written description (`gender`, `age`, `pitch`, accent, dialect) |
 | `transcribe` | Speech to text |
